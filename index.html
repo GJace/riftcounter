@@ -23,7 +23,6 @@
       --border-dim: #ddd;
       --text-dim: #444;
       --text-faint: #bbb;
-      --text-empty: #bbb;
       --history-active: #fee;
     }
 
@@ -35,7 +34,6 @@
       --border-dim: #444;
       --text-dim: #bbb;
       --text-faint: #555;
-      --text-empty: #555;
       --history-active: #311;
     }
 
@@ -182,15 +180,6 @@
       text-transform: uppercase;
       padding: 0 2px;
       pointer-events: none;
-    }
-
-    .champion-arrows {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex: 1;
-      padding: 0 8px;
     }
 
     .champion-arrow {
@@ -475,15 +464,6 @@
       flex-direction: column;
     }
 
-    .champ-picker-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
     .champ-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -611,7 +591,6 @@
       background: var(--bg2);
     }
 
-    .history-match-row.draw {}
 
     .history-portraits {
       display: flex;
@@ -658,9 +637,6 @@
       border: 1px solid var(--border);
       border-radius: 2px;
       flex-shrink: 0;
-    }
-
-    .history-badge {
       cursor: pointer;
     }
 
@@ -753,7 +729,6 @@
       <h1>RiftCounter</h1>
       <div class="header-controls">
         <button class="hbtn" id="btn-timer" onclick="toggleTimer()">60:00</button>
-        <button class="hbtn" id="btn-aspirant" onclick="cycleAspirant()">Aspirant: 0</button>
         <button class="hbtn" id="btn-theme" onclick="toggleTheme()"><svg width="14" height="14" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
             <circle cx="12" cy="12" r="5" />
@@ -973,9 +948,9 @@
     const BASE_MAX = 8;
 
     // Settings (persisted separately)
-    let settings = { aspirant: 0, dark: false };
+    let settings = { dark: false };
 
-    function maxPoints() { return BASE_MAX + settings.aspirant; }
+    function maxPoints() { return BASE_MAX; }
 
     function loadSettings() {
       try {
@@ -1000,12 +975,6 @@
       if (btn) btn.innerHTML = settings.dark
         ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
         : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
-    }
-
-    function cycleAspirant() {
-      settings.aspirant = (settings.aspirant + 1) % 3;
-      saveSettings();
-      updateHeaderButtons();
     }
 
     // ── TIMER ──
@@ -1073,15 +1042,6 @@
       const s = (timerSeconds % 60).toString().padStart(2, '0');
       btn.textContent = `${m}:${s}`;
       btn.classList.toggle('active', timerRunning);
-    }
-
-    function updateHeaderButtons() {
-      const aspirantLabels = ['Aspirant: 0', 'Aspirant: 1', 'Aspirant: 2'];
-      const ab = document.getElementById('btn-aspirant');
-      if (ab) {
-        ab.textContent = aspirantLabels[settings.aspirant];
-        ab.classList.toggle('active', settings.aspirant > 0);
-      }
     }
 
     function defaultState() {
@@ -1584,7 +1544,6 @@
     loadState();
     loadTimer();
     render();
-    updateHeaderButtons();
     updateTimerBtn();
     applyTheme();
 
