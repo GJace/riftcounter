@@ -908,7 +908,8 @@
       { name: "Ezreal", key: "Ezreal", sets: ["SFD"], domains: [3, 5], quote: "Quest accepted! ...Wait, where are we going?" },
       { name: "Fiora", key: "Fiora", sets: ["SFD"], domains: [4, 6], quote: "I long for a worthy opponent." },
       { name: "Garen", key: "Garen", sets: ["OGS", "LGC"], domains: [4, 6], quote: "My heart and sword always for Demacia." },
-      { name: "Heimerdinger", key: "Heimerdinger", sets: ["LGC"], domains: [3, 5], quote: "Indeed, a wise choice." },
+      { name: "Heimerdinger", key: "Heimerdinger", sets: ["LGC"], domains: [2, 3], quote: "Indeed, a wise choice." },
+      { name: "Hwei", key: "Hwei", sets: ["LGC"], domains: [2, 5], quote: "A painter meets their subject eye to eye." },
       { name: "Illaoi", key: "Illaoi", sets: ["LGC"], domains: [4, 5], quote: "I'm not big on sermons - broken bones teach better lessons." },
       { name: "Irelia", key: "Irelia", sets: ["SFD"], domains: [2, 5], quote: "Fight for the First Lands!" },
       { name: "Ivern", key: "Ivern", sets: ["UNL"], domains: [2, 6], quote: "My favorite color is spring." },
@@ -939,6 +940,7 @@
       { name: "Poppy", key: "Poppy", sets: ["UNL"], domains: [4, 6], quote: "I'm no hero - just a Yordle with a hammer." },
       { name: "Rek'Sai", key: "RekSai", sets: ["SFD"], domains: [1, 6], quote: "Rek'Sai rasps." },
       { name: "Renekton", key: "Renekton", sets: ["VND"], domains: [1, 4], quote: "As I live, all will die!" },
+      { name: "Rell", key: "Rell", sets: ["LGC"], domains: [1, 5], quote: "Nothing gets in, no one gets out." },
       { name: "Renata Glasc", key: "Renata", sets: ["SFD"], domains: [3, 6], quote: "It's 'Miss Glasc'... if you value your life." },
       { name: "Rengar", key: "Rengar", sets: ["UNL"], domains: [1, 4], quote: "Tonight, we hunt!" },
       { name: "Riven", key: "Riven", sets: ["RDN"], domains: [2, 5], quote: "What is broken can be reforged." },
@@ -946,6 +948,7 @@
       { name: "Seraphine", key: "Seraphine", sets: ["RDN"], domains: [3, 6], quote: "Let's change the world!" },
       { name: "Sett", key: "Sett", sets: ["OGN"], domains: [4, 6], quote: "I'm undisputed." },
       { name: "Shen", key: "Shen", sets: ["VND"], domains: [2, 6], quote: "A demonstration of superior judgement." },
+      { name: "Singed", key: "Singed", sets: ["LGC"], domains: [1, 3], quote: "How about a drink?" },
       { name: "Sivir", key: "Sivir", sets: ["SFD"], domains: [4, 5], quote: "I always take my toll - blood or gold." },
       { name: "Teemo", key: "Teemo", sets: ["OGN"], domains: [3, 5], quote: "Bandle scout Teemo reporting for duty!" },
       { name: "Tryndamere", key: "Tryndamere", sets: ["LGC"], domains: [1, 4], quote: "This'll be a slaughter." },
@@ -1257,8 +1260,8 @@
       _champPickerPlayer = pi;
       const currentIdx = state.players[pi].champIndex;
 
-      const setOrder = ["OGN", "OGS", "SFD", "UNL", "VND", "RDN", "LGC"];
-      const setNames = { OGN: "Origins", OGS: "Proving Grounds", SFD: "Spiriftforged", UNL: "Unleashed", VND: "Vendetta", RDN: "Radiance", LGC: "Legacy" };
+      const setOrder = ["LGC", "RDN", "VND", "UNL", "SFD", "OGS", "OGN"];
+      const setNames = { OGN: "Origins", OGS: "Proving Grounds", SFD: "Spiritforged", UNL: "Unleashed", VND: "Vendetta", RDN: "Radiance", LGC: "Legacy" };
       const bySet = {};
       CHAMPIONS.forEach((c, i) => {
         c.sets.forEach(set => {
